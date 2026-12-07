@@ -10,6 +10,7 @@ word pulling toward the laugh.
 import os
 
 CANDIDATES = [
+    "Our shared fridge has an unwritten constitution, and the first article is that nobody ever saw anything.",
     "Our office printer only jams when the CEO is watching, which "
     "makes it the most honest performance review anyone here has "
     "ever received.",
@@ -31,7 +32,8 @@ CANDIDATES = [
 
 # Plainly office life.
 OFFICE = ("printer", "ceo", "inbox", "meeting", "agenda", "coworker",
-          "fridge", "manager", "deadline", "email", "performance review")
+          "fridge", "manager", "deadline", "email", "performance review",
+          "jams")
 # The surprising turn: a pivot word carrying the payoff.
 TURN = ("which makes", "so i promoted", "where we", "when the agenda",
         "during his last", "and someone obeyed", "right up until",
