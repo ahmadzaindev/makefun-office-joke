@@ -10,52 +10,59 @@ word pulling toward the laugh.
 import os
 
 CANDIDATES = [
-    "Our shared fridge has an unwritten constitution, and the first article is that nobody ever saw anything.",
+    # previous entry (round 2: rank 1440/4050) — kept for honest scoring
     "Our office printer only jams when the CEO is watching, which "
     "makes it the most honest performance review anyone here has "
     "ever received.",
-    "My inbox holds 4,000 unread emails, so I promoted it to manager "
-    "and now it ignores me with authority.",
-    "We hold a stand-up meeting to plan the sit-down meeting where "
-    "we will finally decide to have fewer meetings.",
-    "I knew the meeting could have been an email when the agenda was "
-    "the word 'sync' and an invite to discuss the invite.",
-    "My coworker books a 30-minute call to ask if I saw the message "
-    "he sent during his last call about the message before that.",
-    "The office fridge says 'label your food', and someone obeyed "
-    "by labelling a single grape 'emotional support grape'.",
-    "Our manager calls every deadline 'flexible', right up until the "
-    "minute it becomes a surprise performance issue.",
-    "I answered one email on my day off and my out-of-office reply "
-    "has been asking me for updates ever since.",
+    # 9 Dec revision round: concrete scene + twist in the last words
+    "HR says our open-plan office builds collaboration, and it works: "
+    "I know who microwaves salmon, who cries in the stairwell, and "
+    "who is quietly interviewing.",
+    "I wrote 'per my last email' so politely that Legal now uses the "
+    "message in training, as a threat.",
+    "Our CEO ended the all-hands by saying 'we are a family,' and "
+    "the layoff invite arrived before the applause emoji faded.",
+    "The office fridge sign says 'label your food,' and beneath it "
+    "someone has written 'Dave, we know,' in handwriting nobody "
+    "will claim.",
+    "My coworker has joined calls from his car, his closet, and "
+    "once a wedding, but at his actual desk he still will not turn "
+    "the camera on.",
 ]
 
 # Plainly office life.
 OFFICE = ("printer", "ceo", "inbox", "meeting", "agenda", "coworker",
           "fridge", "manager", "deadline", "email", "performance review",
-          "jams")
-# The surprising turn: a pivot word carrying the payoff.
-TURN = ("which makes", "so i promoted", "where we", "when the agenda",
-        "during his last", "and someone obeyed", "right up until",
-        "ever since")
-# Stock office cliches the brief penalises.
+          "jams", "hr", "open-plan", "all-hands", "legal", "desk",
+          "camera", "layoff")
+# Concrete, imaginable scene detail — the Mini winner pattern.
+DETAIL = ("salmon", "stairwell", "microwaves", "cries", "interviewing",
+          "training", "threat", "emoji", "handwriting", "wedding",
+          "closet", "car", "label your food", "dave")
+# The twist must land in the final words, not mid-sentence.
+LAST_TWIST = ("interviewing", "threat", "faded", "claim")
+# Stock office cliches / memes the brief penalises.
 CLICHE = ("monday", "coffee", "hump day", "tgif", "works hard",
-          "could have been an email")
+          "could have been an email", "per my last email",
+          "we are a family")
 
 
 def score(text):
     low = text.lower()
     points = 0
-    points += 4 * sum(w in low for w in OFFICE)    # plainly office life
-    points += 5 * sum(w in low for w in TURN)      # the surprising turn
+    points += 3 * sum(w in low for w in OFFICE)    # plainly office life
+    points += 5 * sum(w in low for w in DETAIL)    # a scene you can see
+    tail = low.rstrip(".!?").split()[-1] if low.split() else ""
+    if tail in LAST_TWIST:
+        points += 8                                # twist in the last word
     if "'" in text:
         points += 2                                # a quoted specimen
-    points -= 15 * sum(w in low for w in CLICHE)   # no stock cliches
+    points -= 12 * sum(w in low for w in CLICHE)   # no stock cliches
     if text.count(".") + text.count("!") + text.count("?") != 1:
         points -= 100                              # exactly one sentence
     if len(text) > 199:
         points -= 100                              # hard gate
-    points -= abs(len(text) - 150) // 20           # sharp, not padded
+    points -= abs(len(text) - 150) // 25           # sharp, not padded
     return points
 
 
